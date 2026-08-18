@@ -1020,6 +1020,257 @@
     }
 
 }
+
+.footer-skol {
+  position: relative;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(111, 61, 255, 0.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(73, 114, 255, 0.10),
+      transparent 35%
+    ),
+    #080b16;
+
+  color: white;
+  padding: 90px 0 30px;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+
+/* brillo superior */
+.footer-skol::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(123, 92, 255, 0.8),
+    transparent
+  );
+
+  box-shadow: 0 0 25px rgba(123, 92, 255, 0.7);
+}
+
+
+.footer-logo {
+  display: inline-block;
+  color: white;
+  font-size: 38px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
+}
+
+
+.footer-description {
+  max-width: 440px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+
+.footer-skol h5 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+
+.footer-skol ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+
+.footer-skol ul li {
+  margin-bottom: 12px;
+}
+
+
+.footer-skol ul li a,
+.footer-bottom a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.3s ease;
+}
+
+
+.footer-skol ul li a:hover,
+.footer-bottom a:hover {
+  color: white;
+}
+
+
+/* REDES */
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+
+.footer-socials a {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  border: 1px solid rgba(255,255,255,0.10);
+
+  background: rgba(255,255,255,0.03);
+
+  color: white;
+  text-decoration: none;
+
+  transition: 0.3s ease;
+}
+
+
+.footer-socials a:hover {
+  transform: translateY(-3px);
+
+  background: rgba(107, 76, 255, 0.17);
+
+  border-color: rgba(124, 92, 255, 0.55);
+
+  box-shadow: 0 8px 30px rgba(94, 58, 255, 0.16);
+}
+
+
+/* CONTACTO */
+.footer-contact-text {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 13px 20px;
+
+  border-radius: 50px;
+
+  border: 1px solid rgba(125, 92, 255, 0.5);
+
+  background: linear-gradient(
+    135deg,
+    rgba(111, 73, 255, 0.18),
+    rgba(55, 90, 255, 0.08)
+  );
+
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+
+  transition: 0.3s ease;
+}
+
+
+.footer-btn:hover {
+  color: white;
+  transform: translateY(-2px);
+
+  border-color: #846cff;
+
+  box-shadow:
+    0 10px 30px rgba(102, 65, 255, 0.2);
+}
+
+
+/* SEPARADOR */
+.footer-divider {
+  width: 100%;
+  height: 1px;
+
+  background: rgba(255,255,255,0.08);
+
+  margin: 65px 0 25px;
+}
+
+
+/* FOOTER INFERIOR */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  color: rgba(255,255,255,0.35);
+}
+
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 11px;
+}
+
+
+.footer-bottom div {
+  display: flex;
+  gap: 25px;
+}
+
+
+.footer-bottom a {
+  font-size: 11px;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+  .footer-skol {
+    padding: 65px 10px 25px;
+  }
+
+  .footer-logo {
+    font-size: 34px;
+  }
+
+  .footer-description {
+    max-width: 100%;
+  }
+
+  .footer-divider {
+    margin-top: 45px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
   
 </style>
     
@@ -1230,7 +1481,7 @@
              <div class="beneficio-icon"><img src="assets/images/icons8-increase-50.png" style="width: 60%;"></div>
 
               <p>
-                RESULTADOS<br>
+                <b>RESULTADOS</b><br>
                 MEDIBLES
               </p>
 
@@ -1636,25 +1887,95 @@
 
 </section>
     
-    <!-- ***** Footer Start ***** -->
-    <footer>
-        <div class="container" id="contact">
-            <div class="row">
-                <div class="col-lg-12 col-md-12 col-sm-12">
-                    <ul class="social">
-                        <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                        <li><a href="#"><i class="fa far fa-envelope"></i></a></li>
-                        <li><a href="#"><i class="fa fab fa-instagram"></i></a></li>    
-                    </ul>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <p class="copyright">Copyright &copy; 2026 SKOL ADS</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+    <!-- FOOTER -->
+<footer class="footer-skol">
+  <div class="container">
+
+    <div class="row gy-5 align-items-start">
+
+      <!-- MARCA -->
+      <div class="col-lg-5 col-md-12">
+        <a href="#" class="footer-logo">
+          SKÖL .
+        </a>
+
+        <p class="footer-description">
+          Ayudamos a negocios y empresas a generar nuevas oportunidades
+          de venta mediante estrategias publicitarias digitales.
+        </p>
+
+        <div class="footer-socials">
+            <a href="#" aria-label="Instagram">
+                <img src="assets/images/icons8-instagram-50.png" style="width: 60%;">
+            </a>
+
+            <a href="#" aria-label="Facebook">
+                <img src="assets/images/icons8-facebook-50.png" style="width: 60%;">
+            </a>
+
+            <a href="#" aria-label="WhatsApp">
+                <img src="assets/images/icons8-whatsapp-50.png" style="width: 60%;">          
+            </a>
+        </div><br>
+      </div>
+
+
+      <!-- NAVEGACIÓN -->
+      <div class="col-lg-2 col-6">
+        <h5>Explorar</h5>
+
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#nosotros">Sobre Nosotros</a></li>
+          <li><a href="#procesos">Procesos</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+        </ul>
+      </div>
+
+
+      <!-- SERVICIOS -->
+      <div class="col-lg-2 col-6">
+        <h5>Servicios</h5>
+
+        <ul>
+          <li><a href="#">Meta Ads</a></li>
+          <li><a href="#">Contenido</a></li>
+          <li><a href="#">Segmentación</a></li>
+          <li><a href="#">Estrategia</a></li>
+        </ul>
+      </div>
+
+
+      <!-- CONTACTO -->
+      <div class="col-lg-3 col-md-12">
+        <h5>¿Hablamos?</h5>
+
+        <p class="footer-contact-text">
+          Contanos sobre tu negocio y armamos una estrategia personalizada.
+        </p>
+
+        <a href="#" class="footer-btn">
+          CONTACTANOS
+        </a>
+      </div>
+
+    </div>
+
+
+    <div class="footer-divider"></div>
+
+
+    <div class="footer-bottom">
+      <p>© 2026 SKÖL. Todos los derechos reservados.</p>
+
+      <div>
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
     
     <!-- jQuery -->
     <script src="assets/js/jquery-2.1.0.min.js"></script>
