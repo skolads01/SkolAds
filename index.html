@@ -332,6 +332,694 @@
         font-size: 1rem;
       }
     }
+
+    /* =========================
+   TESTIMONIOS SKÖL
+========================= */
+
+.testimonios-futurista {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 0 130px;
+    background:
+        radial-gradient(circle at 50% 100%, rgba(90, 45, 255, .22), transparent 32%),
+        radial-gradient(circle at 100% 50%, rgba(0, 110, 255, .10), transparent 35%),
+        radial-gradient(circle at 0% 40%, rgba(128, 52, 255, .09), transparent 30%),
+        #020511;
+
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+}
+
+
+/* =========================
+   FONDO / GLOW
+========================= */
+
+.testimonios-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+}
+
+.glow-1 {
+    width: 350px;
+    height: 350px;
+    background: rgba(121, 50, 255, .12);
+    top: 30%;
+    left: -180px;
+}
+
+.glow-2 {
+    width: 420px;
+    height: 420px;
+    background: rgba(31, 102, 255, .11);
+    right: -200px;
+    bottom: 10%;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.testimonios-header {
+    margin-bottom: 55px;
+}
+
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 34px;
+
+    border: 1px solid rgba(167, 120, 255, .75);
+    border-radius: 100px;
+
+    color: #b88cff;
+
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    margin-bottom: 30px;
+
+    background: rgba(111, 54, 255, .04);
+
+    box-shadow:
+        inset 0 0 20px rgba(111, 54, 255, .05),
+        0 0 25px rgba(111, 54, 255, .05);
+}
+
+.testimonios-header h2 {
+    max-width: 1100px;
+    margin: auto;
+
+    font-size: clamp(34px, 4vw, 58px);
+    line-height: 1.18;
+
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.testimonios-header h2 span {
+    background: linear-gradient(
+        90deg,
+        #487dff,
+        #7a5cff,
+        #ba67ff
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.testimonios-header p {
+    margin-top: 22px;
+    margin-bottom: 0;
+
+    font-size: 17px;
+    font-weight: 300;
+
+    color: rgba(255, 255, 255, .65);
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.testimonial-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px;
+
+    border-radius: 24px;
+
+    border: 1px solid rgba(104, 110, 255, .30);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(11, 16, 39, .93),
+            rgba(3, 8, 25, .96)
+        );
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, .35),
+        inset 0 1px 0 rgba(255, 255, 255, .04);
+
+    transition: .35s ease;
+}
+
+
+/* GLOW DE LA CARD */
+
+.testimonial-card::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -1px;
+
+    border-radius: inherit;
+
+    padding: 1px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(181, 96, 255, .7),
+        transparent 25%,
+        transparent 70%,
+        rgba(55, 131, 255, .8)
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    pointer-events: none;
+
+    opacity: .6;
+}
+
+
+/* HOVER */
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(143, 91, 255, .55);
+
+    box-shadow:
+        0 35px 80px rgba(0, 0, 0, .45),
+        0 0 35px rgba(105, 63, 255, .13);
+}
+
+
+/* =========================
+   QUOTE
+========================= */
+
+.quote-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 22px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(97, 96, 255, .6);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(75, 64, 255, .15),
+            rgba(131, 55, 255, .15)
+        );
+
+    color: #bc75ff;
+
+    font-size: 27px;
+
+    box-shadow:
+        0 0 22px rgba(100, 57, 255, .18);
+}
+
+
+/* =========================
+   TÍTULO CARD
+========================= */
+
+.testimonial-category {
+    color: #a26cff;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 6px;
+}
+
+.testimonial-card h3 {
+    margin: 0 0 8px;
+
+    color: #fff;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   ESTRELLAS
+========================= */
+
+.stars {
+    display: flex;
+    gap: 5px;
+
+    margin-bottom: 23px;
+}
+
+.stars i {
+    color: #a963ff;
+    font-size: 16px;
+
+    filter: drop-shadow(
+        0 0 5px rgba(169, 99, 255, .4)
+    );
+}
+
+
+/* =========================
+   TEXTO TESTIMONIO
+========================= */
+
+.testimonial-text {
+    color: rgba(255, 255, 255, .76);
+
+    font-size: 15px;
+    font-weight: 300;
+
+    line-height: 1.9;
+
+    margin-bottom: 28px;
+}
+
+.testimonial-text strong {
+    color: #a971ff;
+    font-weight: 600;
+}
+
+
+/* =========================
+   RESULTADOS
+========================= */
+
+.result-box {
+    margin-top: auto;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 18px;
+
+    border-radius: 17px;
+
+    border: 1px solid rgba(101, 97, 255, .26);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(36, 33, 84, .35),
+            rgba(5, 9, 28, .55)
+        );
+}
+
+.result-icon {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    border: 1px solid rgba(124, 89, 255, .60);
+
+    color: #a876ff;
+
+    font-size: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(91, 69, 255, .14),
+            rgba(44, 89, 255, .08)
+        );
+
+    box-shadow:
+        0 0 23px rgba(107, 65, 255, .16);
+}
+
+.result-box strong {
+    display: block;
+
+    color: #9b6cff;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.result-box span {
+    display: block;
+
+    color: rgba(255, 255, 255, .68);
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    letter-spacing: .7px;
+}
+
+
+/* =========================
+   BOTTOM
+========================= */
+
+.testimonial-bottom {
+    position: relative;
+
+    padding: 23px 26px;
+
+    border-radius: 19px;
+
+    border: 1px solid rgba(99, 104, 255, .27);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(10, 16, 38, .93),
+            rgba(3, 7, 22, .96)
+        );
+}
+
+.bottom-info {
+    display: flex;
+    align-items: center;
+
+    gap: 21px;
+}
+
+.shield-icon {
+    width: 66px;
+    height: 66px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 29px;
+
+    border-radius: 17px;
+
+    color: #b27cff;
+
+    border: 1px solid rgba(123, 83, 255, .6);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(89, 64, 255, .22),
+            rgba(42, 82, 255, .12)
+        );
+
+    box-shadow:
+        0 0 28px rgba(94, 60, 255, .13);
+}
+
+.bottom-info h4 {
+    color: #9e6fff;
+
+    margin-bottom: 6px;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.bottom-info p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, .63);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   CTA
+========================= */
+
+.testimonial-cta {
+    display: flex;
+    align-items: center;
+
+    gap: 17px;
+
+    width: 100%;
+
+    padding: 14px 17px;
+
+    border-radius: 15px;
+
+    border: 1px solid rgba(134, 105, 255, .58);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(32, 26, 72, .45),
+            rgba(4, 7, 21, .7)
+        );
+
+    text-decoration: none;
+
+    transition: .3s ease;
+}
+
+.testimonial-cta:hover {
+    transform: translateX(3px);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(67, 42, 145, .45),
+            rgba(4, 7, 21, .8)
+        );
+
+    box-shadow:
+        0 0 30px rgba(114, 64, 255, .12);
+}
+
+.cta-icon {
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    border: 1px solid rgba(126, 93, 255, .55);
+
+    color: #a26fff;
+
+    font-size: 22px;
+
+    background: rgba(83, 56, 255, .1);
+}
+
+.testimonial-cta strong {
+    display: block;
+
+    color: #a76cff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+.testimonial-cta span {
+    display: block;
+
+    color: rgba(255, 255, 255, .72);
+
+    font-size: 12px;
+}
+
+.cta-arrow {
+    color: #a76cff;
+
+    font-size: 24px;
+
+    transition: transform .3s ease;
+}
+
+.testimonial-cta:hover .cta-arrow {
+    transform: translateX(5px);
+}
+
+
+/* =========================
+   LÍNEA FUTURISTA INFERIOR
+========================= */
+
+.future-line {
+    position: absolute;
+
+    bottom: 0;
+    left: -5%;
+
+    width: 110%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #513cff,
+        #c05cff,
+        #327cff,
+        transparent
+    );
+
+    box-shadow:
+        0 0 8px #653cff,
+        0 0 25px rgba(100, 57, 255, .65),
+        0 0 60px rgba(74, 79, 255, .4);
+}
+
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 991px) {
+
+    .testimonios-futurista {
+        padding: 90px 0 110px;
+    }
+
+    .testimonios-header h2 br {
+        display: none;
+    }
+
+    .bottom-info {
+        margin-bottom: 8px;
+    }
+
+}
+
+
+/* =========================
+   RESPONSIVE CELULAR
+========================= */
+
+@media (max-width: 767px) {
+
+    .testimonios-futurista {
+        padding: 75px 0 90px;
+    }
+
+    .testimonios-header {
+        margin-bottom: 40px;
+    }
+
+    .section-tag {
+        padding: 7px 25px;
+        font-size: 11px;
+        margin-bottom: 22px;
+    }
+
+    .testimonios-header h2 {
+        font-size: 31px;
+        line-height: 1.22;
+        letter-spacing: -1px;
+    }
+
+    .testimonios-header p {
+        font-size: 14px;
+        padding: 0 15px;
+    }
+
+    .testimonial-card {
+        padding: 24px;
+    }
+
+    .testimonial-bottom {
+        padding: 20px;
+    }
+
+    .bottom-info {
+        align-items: flex-start;
+    }
+
+    .shield-icon {
+        width: 53px;
+        height: 53px;
+        font-size: 23px;
+    }
+
+    .testimonial-cta {
+        padding: 14px;
+    }
+
+}
+
+
+/* =========================
+   CELULARES CHICOS
+========================= */
+
+@media (max-width: 480px) {
+
+    .testimonios-header h2 {
+        font-size: 27px;
+    }
+
+    .testimonial-card h3 {
+        font-size: 20px;
+    }
+
+    .testimonial-text {
+        font-size: 14px;
+    }
+
+    .result-box {
+        gap: 13px;
+    }
+
+    .result-box strong {
+        font-size: 23px;
+    }
+
+    .bottom-info h4 {
+        font-size: 14px;
+    }
+
+    .testimonial-cta strong {
+        font-size: 11px;
+    }
+
+}
   
 </style>
     
@@ -684,85 +1372,269 @@
 
     
 
-    <!-- ***** Testimonials Start ***** -->
-    <section class="section" id="testimonials">
-        <div class="container">
-            <!-- ***** Section Title Start ***** -->
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="center-heading">
-                        <h2 class="section-title"><b>TESTIMONIOS</b></h2>
-                    </div>
-                </div>
-                <div class="offset-lg-3 col-lg-6">
-                    <div class="center-text">
-                        <p><b>NEGOCIOS QUE DEJARON DE ESPERAR OPORTUNIDADES Y EMPEZARON A CREARLAS</b></p>
-                    </div>
-                </div>
-            </div>
-            <!-- ***** Section Title End ***** -->
+    <section class="testimonios-futurista" id="testimonios">
 
-            <div class="row">
-                <!-- ***** Testimonials Item Start ***** -->
-                <div class="col-lg-4 col-md-6 col-sm-12">
-                    <div class="team-item">
-                        <div class="team-content">
-                            <i><img src="assets/images/testimonial-icon.png" alt=""></i>
-                            <p style="text-align: center;"><b>PASAMOS DE ESPERAR CONSULTAS A NO DAR ABASTO PARA RESPONDER</b></p>
-                            <p style="text-align: center;">"Antes dependiamos mucho del movimiento organico. Con Skol, empezamos a recibir consultas de personas realmente interesadas y entendimos mejor como invertir en publicidad"</p>
-                            <div class="user-image">
-                                <img src="http://placehold.it/60x60" alt="">
-                            </div>
-                            <div class="team-info">
-                                <h3 class="user-name">Martín Gonzalez</h3>
-                                <span style="text-align: center;">Comerciante</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- ***** Testimonials Item End ***** -->
-                
-                <!-- ***** Testimonials Item Start ***** -->
-                <div class="col-lg-4 col-md-6 col-sm-12">
-                    <div class="team-item">
-                        <div class="team-content">
-                            <i><img src="assets/images/testimonial-icon.png" alt=""></i>
-                            <p style="text-align: center;"><b>ENTENDIERON RAPIDO NUESTRA NECESIDAD</b></p>
-                            <p style="text-align: center;">"No fue simplemente hacer anuncios. Analizaron que vendiamos, a qué publico queriamos llegar y armaron una estrategia acorde. Empezamos a notar resultados desde la primer campaña."</p>
-                            <div class="user-image">
-                                <img src="http://placehold.it/60x60" alt="">
-                            </div>
-                            <div class="team-info">
-                                <h3 class="user-name" style="text-align: center;">Sofia Rawson</h3>
-                                <span style="text-align: center;">Dueña de negocio</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- ***** Testimonials Item End ***** -->
-                
-                <!-- ***** Testimonials Item Start ***** -->
-                <div class="col-lg-4 col-md-6 col-sm-12">
-                    <div class="team-item">
-                        <div class="team-content">
-                            <i><img src="assets/images/testimonial-icon.png" alt=""></i>
-                            <p style="text-align: center;"><b>HOY SABEMOS QUE FUNCIONA Y QUE NO</b></p>
-                            <p style="text-align: center;">"Lo que mas valoramos es el seguimiento. Van midiendo las campañas, ajustando lo necesario y explicandonos los resultados de una manera simple. Sentimos que hay una estrategia detras de cada acción "</p>
-                            <div class="user-image">
-                                <img src="http://placehold.it/60x60" alt="">
-                            </div>
-                            <div class="team-info">
-                                <h3 class="user-name">Nicolás Montiel</h3>
-                                <span style="text-align: center;">Emprendedor</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- ***** Testimonials Item End ***** -->
-            </div>
+    <!-- LUCES DE FONDO -->
+    <div class="testimonios-glow glow-1"></div>
+    <div class="testimonios-glow glow-2"></div>
+
+    <div class="container position-relative">
+
+        <!-- HEADER -->
+        <div class="text-center testimonios-header">
+
+            <span class="section-tag">
+                TESTIMONIOS
+            </span>
+
+            <h2>
+                NEGOCIOS QUE DEJARON DE ESPERAR
+                <br>
+                Y EMPEZARON A
+                <span>CREAR OPORTUNIDADES</span>
+            </h2>
+
+            <p>
+                Ellos confiaron en nosotros y estos son sus resultados.
+            </p>
+
         </div>
-    </section>
-    <!-- ***** Testimonials End ***** -->   
+
+
+        <!-- CARDS -->
+        <div class="row g-4">
+
+            <!-- TESTIMONIO 1 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="testimonial-card h-100">
+
+                    <div class="quote-icon">
+                        <img src="assets/images/icons8-comillas-48.png"/>
+                    </div>
+
+                    <span class="testimonial-category">
+                        CONCESIONARIA
+                    </span>
+
+                    <h3>FEHN MOTORHAUS</h3>
+
+                    <div class="stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                        “En menos de 30 días tuvimos
+                        <strong>3 autos vendidos</strong>
+                        gracias a las campañas. Antes casi no teníamos
+                        consultas, ahora no damos abasto.”
+                    </p>
+
+
+                    <div class="result-box">
+
+                        <div class="result-icon">
+                            <img src="assets/images/icons8-arriba-a-la-derecha-50.png"/>
+                        </div>
+
+                        <div>
+                            <strong>+312%</strong>
+                            <span>
+                                MÁS CONSULTAS<br>
+                                EN 30 DÍAS
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TESTIMONIO 2 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="testimonial-card h-100">
+
+                    <div class="result-icon">
+                        <img src="assets/images/icons8-comillas-48.png"/>
+                    </div><br>
+
+                    <span class="testimonial-category">
+                        ARTICULOS DEL HOGAR
+                    </span>
+
+                    <h3>MUNDO MUEBLE</h3>
+
+                    <div class="stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                        “Profesionales, claros y efectivos.
+                        Entendieron nuestro negocio y lo llevaron al
+                        <strong>siguiente nivel.</strong>
+                        Totalmente recomendados.”
+                    </p>
+
+
+                    <div class="result-box">
+
+                        <div class="result-icon">
+                            <img src="assets/images/icons8-arriba-a-la-derecha-50.png"/>
+                        </div>
+
+                        <div>
+                            <strong>+268%</strong>
+                            <span>
+                                MÁS LEADS<br>
+                                CALIFICADOS
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TESTIMONIO 3 -->
+            <div class="col-lg-4 col-md-12">
+
+                <div class="testimonial-card h-100">
+
+                    <div class="quote-icon">
+                        <img src="assets/images/icons8-comillas-48.png"/>
+                    </div>
+
+                    <span class="testimonial-category">
+                        ARTICULOS HOME DECO
+                    </span>
+
+                    <h3>ARAK MADU</h3>
+
+                    <div class="stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+
+                    <p class="testimonial-text">
+                        “Pasamos de esperar consultas a tener una
+                        <strong>fuente constante</strong>
+                        de posibles compradores todos los días.
+                        Una diferencia brutal.”
+                    </p>
+
+
+                    <div class="result-box">
+
+                        <div class="result-icon">
+                            <img src="assets/images/icons8-arriba-a-la-derecha-50.png"/>
+                        </div>
+
+                        <div>
+                            <strong>+5.4X</strong>
+
+                            <span>
+                                RETORNO DE INVERSIÓN<br>
+                                EN CAMPAÑAS
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PARTE INFERIOR -->
+        <div class="testimonial-bottom mt-4">
+
+            <div class="row align-items-center g-4">
+
+                <!-- RESULTADOS -->
+                <div class="col-lg-7">
+
+                    <div class="bottom-info">
+
+                        <div class="shield-icon">
+                            <img src="assets/images/icons8-seguridad-comprobado-50.png"/>
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                RESULTADOS REALES, NEGOCIOS REALES
+                            </h4>
+
+                            <p>
+                                No prometemos, ejecutamos. Estrategias personalizadas,
+                                publicidad efectiva y acompañamiento real.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CTA -->
+                <div class="col-lg-5">
+
+                    <a href="#contacto" class="testimonial-cta">
+
+                        <div class="cta-icon">
+                            <img src="assets/images/icons8-arriba-a-la-derecha-50.png"/>
+                        </div>
+
+                        <div class="flex-grow-1">
+
+                            <strong>
+                                TU NEGOCIO PUEDE SER EL SIGUIENTE
+                            </strong>
+
+                            <span>
+                                Empecemos a generar resultados juntos.
+                            </span>
+
+                        </div>
+
+                        <div class="cta-arrow">
+                            <i class="bi bi-arrow-right"></i>
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <!-- LÍNEA FUTURISTA INFERIOR -->
+    <div class="future-line"></div>
+
+</section>
     
     <!-- ***** Footer Start ***** -->
     <footer>
