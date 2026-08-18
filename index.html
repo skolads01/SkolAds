@@ -17,6 +17,322 @@
   body * {
     font-family: 'Poppins', sans-serif !important;
   }
+
+
+ 
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #07090f;
+    }
+
+    .skol-prueba {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 45%, rgba(119, 48, 255, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(74, 56, 255, 0.08), transparent 30%),
+        linear-gradient(135deg, #090c14 0%, #06080d 100%);
+      color: white;
+      padding: 90px 0;
+      min-height: 750px;
+    }
+
+    /* Brillo decorativo izquierdo */
+    .skol-prueba::before {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      left: -330px;
+      top: 160px;
+      border: 1px solid rgba(131, 70, 255, 0.65);
+      border-radius: 50%;
+      box-shadow:
+        0 0 50px rgba(117, 51, 255, 0.2),
+        inset 0 0 60px rgba(117, 51, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .skol-prueba .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .pre-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 5px;
+    }
+
+    .dias-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .numero-7 {
+      font-size: clamp(10rem, 18vw, 20rem);
+      font-weight: 900;
+      line-height: 0.8;
+      letter-spacing: -15px;
+
+      background: linear-gradient(
+        180deg,
+        #7748ff 0%,
+        #b53dff 50%,
+        #4158ff 100%
+      );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+
+      filter: drop-shadow(0 0 25px rgba(125, 72, 255, 0.25));
+    }
+
+    .texto-dias {
+      font-size: clamp(5rem, 9vw, 10rem);
+      line-height: 0.85;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -7px;
+      margin: 0;
+      color: #f4f4f5;
+    }
+
+    .resultado-box {
+      max-width: 440px;
+      margin-left: 120px;
+      margin-top: -35px;
+      padding: 18px 28px;
+      border: 1px solid #7d3cff;
+      border-radius: 20px;
+
+      background: rgba(18, 20, 28, 0.75);
+      backdrop-filter: blur(10px);
+
+      box-shadow:
+        0 0 20px rgba(125, 60, 255, 0.16),
+        inset 0 0 20px rgba(125, 60, 255, 0.05);
+    }
+
+    .resultado-box i {
+      font-size: 2rem;
+      color: #8f55ff;
+    }
+
+    .resultado-box p {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.45;
+    }
+
+    .violeta {
+      color: #8c4dff;
+      font-weight: 700;
+    }
+
+    /* BENEFICIOS */
+    .beneficios-box {
+      margin-top: 55px;
+      padding: 30px 25px 22px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .beneficio {
+      text-align: center;
+    }
+
+    .beneficio-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 2px solid #8a4eff;
+      margin: auto;
+      margin-bottom: 17px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: #8a4eff;
+      font-size: 2.4rem;
+    }
+
+    .beneficio p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    .beneficio strong {
+      font-weight: 800;
+    }
+
+    /* LADO DERECHO */
+    .pasos {
+      padding-left: 35px;
+    }
+
+    .paso {
+      display: flex;
+      gap: 25px;
+      padding: 25px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .paso:last-of-type {
+      border-bottom: none;
+    }
+
+    .paso-icon {
+      flex: 0 0 78px;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.035);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 2.2rem;
+      color: #8348ff;
+    }
+
+    .paso-texto {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      font-weight: 400;
+      color: #f2f2f5;
+      margin: 0;
+    }
+
+    /* BOTÓN */
+    .btn-probar {
+      width: 100%;
+      margin-top: 32px;
+      border: none;
+      border-radius: 18px;
+      padding: 22px 30px;
+
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+
+      background: linear-gradient(
+        90deg,
+        #7438ff,
+        #973cff,
+        #7528ff
+      );
+
+      box-shadow: 0 8px 35px rgba(121, 54, 255, 0.25);
+
+      transition: 0.3s ease;
+    }
+
+    .btn-probar:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 45px rgba(121, 54, 255, 0.4);
+    }
+
+    .btn-probar i {
+      margin-left: 15px;
+      font-size: 1.5rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 991px) {
+
+      .skol-prueba {
+        padding: 60px 0;
+      }
+
+      .dias-wrapper {
+        justify-content: center;
+      }
+
+      .pre-title {
+        text-align: center;
+      }
+
+      .resultado-box {
+        margin: 20px auto 0;
+      }
+
+      .pasos {
+        padding-left: 0;
+        margin-top: 50px;
+      }
+
+      .numero-7 {
+        letter-spacing: -8px;
+      }
+
+      .texto-dias {
+        letter-spacing: -4px;
+      }
+    }
+
+    @media (max-width: 576px) {
+
+      .dias-wrapper {
+        gap: 10px;
+      }
+
+      .numero-7 {
+        font-size: 9rem;
+      }
+
+      .texto-dias {
+        font-size: 4.5rem;
+      }
+
+      .resultado-box {
+        padding: 15px;
+      }
+
+      .beneficios-box {
+        padding: 25px 10px;
+      }
+
+      .beneficio-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 1.8rem;
+      }
+
+      .beneficio p {
+        font-size: 0.8rem;
+      }
+
+      .paso {
+        gap: 16px;
+      }
+
+      .paso-icon {
+        flex: 0 0 60px;
+        width: 60px;
+        height: 60px;
+        font-size: 1.7rem;
+      }
+
+      .paso-texto {
+        font-size: 1rem;
+      }
+    }
+  
 </style>
     
     <title>Skol Ads</title>
@@ -123,7 +439,7 @@
                 <div class="col-lg-6 col-md-12 col-sm-12 align-self-center">
                     <div class="left-heading">
                         <center>
-                            <img src="../templatemo_535_softy_pinko/assets/images/dusteranuncio.png" style="width: 100%; margin-top: -100px;">
+                            <img src="assets/images/dusteranuncio.png" style="width: 100%; margin-top: -100px;">
                         </center>
                     </div>
                 </div>
@@ -145,69 +461,228 @@
     </section>
     <!-- ***** Features Big Item End ***** -->
 
-    <!-- ***** Home Parallax Start ***** -->
-    <section class="mini" id="work-process">
-        <div class="mini-content">
-            <div class="container">
-                <div class="row">
-                    <div class="offset-lg-3 col-lg-6">
-                        <div class="info">
-                            <h1><b>NUESTROS PROCESOS DE TRABAJO</b></h1>
-                            <p>Una estrategia clara, un proceso medible y decisiones basadas en resultados.</p>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- ***** Mini Box Start ***** -->
-                <div class="row">
-                    <div class="col-lg-2 col-md-3 col-sm-12 col-12">
-                        <a href="#" class="mini-box">
-                            <i><img src="assets/images/icons8-analizando-habilidad-50.png" alt=""></i>
-                            <strong><b>ANALIZAMOS</b></strong>
-                            <span>Conocemos tu negocio, producto y situacion actual.</span>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-md-3 col-sm-12 col-12">
-                        <a href="#" class="mini-box">
-                            <i><img src="assets/images/icons8-exactitud-50.png" alt=""></i>
-                            <strong><b>DEFINIMOS</b></strong>
-                            <span>Elegimos qué vender, a quién y con qué estrategia.</span>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-md-3 col-sm-12 col-12">
-                        <a href="#" class="mini-box">
-                            <i><img src="assets/images/icons8-crear-50.png" alt=""></i>
-                            <strong><b>CREAMOS</b></strong>
-                            <span>Hacemos contenido para llamar la atención.</span>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-md-3 col-sm-12 col-12">
-                        <a href="#" class="mini-box">
-                            <i><img src="assets/images/icons8-publicidad-50.png" alt=""></i>
-                            <strong><b>LANZAMOS</b></strong>
-                            <span>Creamos y activamos tus campañas en Meta Ads.</span>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-md-3 col-sm-12 col-12">
-                        <a href="#" class="mini-box">
-                            <i><img src="assets/images/icons8-herramientas-del-administrador-50.png" alt=""></i>
-                            <strong><b>OPTIMIZAMOS</b></strong>
-                            <span>Analizamos datos y mejoramos el rendimiento.</span>
-                        </a>
-                    </div>
-                    <div class="col-lg-2 col-md-3 col-sm-12 col-12">
-                        <a href="#" class="mini-box">
-                            <i><img src="assets/images/icons8-networking-manager-50.png" alt=""></i>
-                            <strong><b>ESCALAMOS</b></strong>
-                            <span>Potenciamos lo que funciona para generar más resultados.</span>
-                        </a>
-                    </div>
-                </div>
-                <!-- ***** Mini Box End ***** -->
-            </div>
+    <section class="skol-prueba">
+
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <!-- LADO IZQUIERDO -->
+      <div class="col-lg-6">
+
+        <p class="pre-title">
+          PROBÁ SKÖL DURANTE
+        </p>
+
+        <div class="dias-wrapper">
+
+          <div class="numero-7">
+            7
+          </div>
+
+          <h2 class="texto-dias">
+            DÍAS
+          </h2>
+
         </div>
-    </section>
-    <!-- ***** Home Parallax End ***** -->
+
+
+        <!-- RESULTADOS -->
+        <div class="resultado-box">
+
+          <div class="d-flex align-items-center gap-3">
+
+            <i class="bi bi-star-fill"></i>
+
+            <p>
+              PRIMERO LOS
+              <span class="violeta">RESULTADOS.</span><br>
+
+              DESPUÉS
+              <span class="violeta">DECIDÍS.</span>
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- BENEFICIOS -->
+        <div class="beneficios-box">
+
+          <div class="row g-3">
+
+            <div class="col-4 beneficio">
+
+              <div class="beneficio-icon"><img src="assets/images/icons8-checkmark-50.png" style="width: 60%;"></div>
+
+              <p>
+                <strong>SIN</strong><br>
+                PERMANENCIA
+              </p>
+
+            </div>
+
+
+            <div class="col-4 beneficio">
+
+              <div class="beneficio-icon"><img src="assets/images/icons8-dollar-bag-50.png" style="width: 60%;"></div>
+
+              <p>
+                <strong>SIN</strong><br>
+                COMPROMISO
+              </p>
+
+            </div>
+
+
+            <div class="col-4 beneficio">
+
+             <div class="beneficio-icon"><img src="assets/images/icons8-increase-50.png" style="width: 60%;"></div>
+
+              <p>
+                RESULTADOS<br>
+                MEDIBLES
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- LADO DERECHO -->
+      <div class="col-lg-6">
+
+        <div class="pasos">
+
+          <!-- PASO 1 -->
+          <div class="paso">
+
+            <div class="paso-icon">
+              <img src="assets/images/icons8-calendario-50.png" style="width: 60%;">
+            </div>
+
+            <p class="paso-texto">
+
+              Al comenzar con SKÖL, tenés
+
+              <span class="violeta">
+                7 días
+              </span>
+
+              de nuestro servicio
+
+              <span class="violeta">
+                sin costo de gestión.
+              </span>
+
+            </p>
+
+          </div>
+
+
+          <!-- PASO 2 -->
+          <div class="paso">
+
+            <div class="paso-icon">
+              <img src="assets/images/icons8-publicito.png" style="width: 60%;">
+            </div>
+
+            <p class="paso-texto">
+
+              Durante esa semana configuramos y gestionamos tus campañas,
+              analizamos su rendimiento y buscamos generar
+
+              <span class="violeta">
+                nuevas oportunidades
+              </span>
+
+              para tu negocio.
+
+            </p>
+
+          </div>
+
+
+          <!-- PASO 3 -->
+          <div class="paso">
+
+            <div class="paso-icon">
+              <img src="assets/images/icons8-tarjeta-50.png" style="width: 60%;">
+            </div>
+
+            <p class="paso-texto">
+
+              Vos solo abonás el
+
+              <span class="violeta">
+                presupuesto publicitario
+              </span>
+
+              utilizado en Meta Ads.
+
+            </p>
+
+          </div>
+
+
+          <!-- PASO 4 -->
+          <div class="paso">
+
+            <div class="paso-icon">
+              <img src="assets/images/icons8-bar-chart-50.png" style="width: 60%;">
+            </div>
+
+            <p class="paso-texto">
+
+              Al finalizar los
+
+              <span class="violeta">
+                7 días
+              </span>,
+
+              ves los resultados y
+
+              <span class="violeta">
+                decidís
+              </span>
+
+              si querés continuar trabajando con nosotros.
+
+            </p>
+
+          </div>
+
+
+          <!-- BOTÓN -->
+          <a href="#contacto" class="text-decoration-none">
+
+            <button class="btn-probar">
+
+              QUIERO PROBAR SKÖL
+
+              <i class="bi bi-arrow-right"></i>
+
+            </button>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+    
 
     <!-- ***** Testimonials Start ***** -->
     <section class="section" id="testimonials">

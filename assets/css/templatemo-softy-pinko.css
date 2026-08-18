@@ -433,10 +433,12 @@ header
 }
 
 .header-area .main-nav .logo img {
-  -webkit-transition: all 0.3s ease 0s;
-  -moz-transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
+    -webkit-transition: all 0.3s ease 0s;
+    -moz-transition: all 0.3s ease 0s;
+    -o-transition: all 0.3s ease 0s;
+    transition: all 0.3s ease 0s;
+    margin-left: -27px;
+    margin-top: -7px;
 }
 
 .header-area .main-nav .nav {
@@ -585,7 +587,7 @@ header
 }
 
 .header-area.header-sticky .nav li a {
-  color: #1e1e1e;
+  color: #000;
 }
 
 .header-area.header-sticky .nav li a.active {
