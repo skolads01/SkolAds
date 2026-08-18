@@ -1,3 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+html,
+body,
+button,
+input,
+textarea,
+select,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+a,
+div {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+
+
 /*
 
 Softy Pinko
@@ -27,7 +50,7 @@ Table of contents
 font & reset css
 --------------------------------------------- 
 */
-@import url("https://fonts.googleapis.com/css?family=Raleway:100,300,400,500,700,900");
+
 /* 
 ---------------------------------------------
 reset
@@ -314,7 +337,7 @@ a.main-button-slider {
   font-size: 13px;
   border-radius: 20px;
   padding: 12px 20px;
-  background-color: #ff589e;
+  background-color: #a40ea1;
   text-transform: uppercase;
   color: #fff;
   letter-spacing: 0.25px;
@@ -325,7 +348,7 @@ a.main-button-slider {
 }
 
 a.main-button-slider:hover {
-  background-color: #8261ee;
+  background-color: #6d0c6c;
 }
 
 a.main-button {
@@ -727,20 +750,21 @@ welcome
     display: none;
   }
   .welcome-area .header-text h1 {
-    font-weight: 600;
-    font-size: 24px !important;
-    line-height: 30px !important;
+    font-weight: 800;
+    font-size: 39px !important;
+    line-height: 46px !important;
     margin-bottom: 30px !important;
   }
   .welcome-area .header-text h1 span {
     color: #fff;
   }
   .welcome-area .header-text p {
+    font-weight: 600;
+    font-size: 25px !important;
+    line-height: 35px !important;
+    margin-bottom: 30px !important;
     text-align: center;
     color: #fff;
-    font-size: 14px;
-    line-height: 22px;
-    margin-bottom: 40px;
   }
 }
 
@@ -898,13 +922,13 @@ parallax & home seperator
 }
 
 .mini .mini-content .info p {
-  letter-spacing: 1px;
-  margin-bottom: 40px;
-  color: #fff;
-  letter-spacing: 0.25px;
-  line-height: 26px;
-  font-weight: 400;
-  font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+    color: #fff;
+    letter-spacing: 0.25px;
+    line-height: 28px;
+    font-weight: 500;
+    font-size: 17px;
 }
 
 .mini .mini-content .info p span {
