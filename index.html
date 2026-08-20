@@ -1,1930 +1,492 @@
-<!DOCTYPE html>
-<html lang="en">
-
-  <head>
-
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-   <style>
-  html,
-  body,
-  body * {
-    font-family: 'Poppins', sans-serif !important;
-  }
-
-
- 
-    * {
-      font-family: 'Poppins', sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: #07090f;
-    }
-
-    .skol-prueba {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 10% 45%, rgba(119, 48, 255, 0.18), transparent 30%),
-        radial-gradient(circle at 80% 70%, rgba(74, 56, 255, 0.08), transparent 30%),
-        linear-gradient(135deg, #090c14 0%, #06080d 100%);
-      color: white;
-      padding: 90px 0;
-      min-height: 750px;
-    }
-
-    /* Brillo decorativo izquierdo */
-    .skol-prueba::before {
-      content: "";
-      position: absolute;
-      width: 450px;
-      height: 450px;
-      left: -330px;
-      top: 160px;
-      border: 1px solid rgba(131, 70, 255, 0.65);
-      border-radius: 50%;
-      box-shadow:
-        0 0 50px rgba(117, 51, 255, 0.2),
-        inset 0 0 60px rgba(117, 51, 255, 0.08);
-      pointer-events: none;
-    }
-
-    .skol-prueba .container {
-      position: relative;
-      z-index: 2;
-    }
-
-    .pre-title {
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 5px;
-    }
-
-    .dias-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-top: 10px;
-    }
-
-    .numero-7 {
-      font-size: clamp(10rem, 18vw, 20rem);
-      font-weight: 900;
-      line-height: 0.8;
-      letter-spacing: -15px;
-
-      background: linear-gradient(
-        180deg,
-        #7748ff 0%,
-        #b53dff 50%,
-        #4158ff 100%
-      );
-
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-
-      filter: drop-shadow(0 0 25px rgba(125, 72, 255, 0.25));
-    }
-
-    .texto-dias {
-      font-size: clamp(5rem, 9vw, 10rem);
-      line-height: 0.85;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: -7px;
-      margin: 0;
-      color: #f4f4f5;
-    }
-
-    .resultado-box {
-      max-width: 440px;
-      margin-left: 120px;
-      margin-top: -35px;
-      padding: 18px 28px;
-      border: 1px solid #7d3cff;
-      border-radius: 20px;
-
-      background: rgba(18, 20, 28, 0.75);
-      backdrop-filter: blur(10px);
-
-      box-shadow:
-        0 0 20px rgba(125, 60, 255, 0.16),
-        inset 0 0 20px rgba(125, 60, 255, 0.05);
-    }
-
-    .resultado-box i {
-      font-size: 2rem;
-      color: #8f55ff;
-    }
-
-    .resultado-box p {
-      margin: 0;
-      font-weight: 700;
-      font-size: 1.1rem;
-      line-height: 1.45;
-    }
-
-    .violeta {
-      color: #8c4dff;
-      font-weight: 700;
-    }
-
-    /* BENEFICIOS */
-    .beneficios-box {
-      margin-top: 55px;
-      padding: 30px 25px 22px;
-      border-radius: 25px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.015);
-    }
-
-    .beneficio {
-      text-align: center;
-    }
-
-    .beneficio-icon {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      border: 2px solid #8a4eff;
-      margin: auto;
-      margin-bottom: 17px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      color: #8a4eff;
-      font-size: 2.4rem;
-    }
-
-    .beneficio p {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.4;
-      font-weight: 500;
-    }
-
-    .beneficio strong {
-      font-weight: 800;
-    }
-
-    /* LADO DERECHO */
-    .pasos {
-      padding-left: 35px;
-    }
-
-    .paso {
-      display: flex;
-      gap: 25px;
-      padding: 25px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .paso:last-of-type {
-      border-bottom: none;
-    }
-
-    .paso-icon {
-      flex: 0 0 78px;
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.035);
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      font-size: 2.2rem;
-      color: #8348ff;
-    }
-
-    .paso-texto {
-      font-size: 1.2rem;
-      line-height: 1.6;
-      font-weight: 400;
-      color: #f2f2f5;
-      margin: 0;
-    }
-
-    /* BOTÓN */
-    .btn-probar {
-      width: 100%;
-      margin-top: 32px;
-      border: none;
-      border-radius: 18px;
-      padding: 22px 30px;
-
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: white;
-
-      background: linear-gradient(
-        90deg,
-        #7438ff,
-        #973cff,
-        #7528ff
-      );
-
-      box-shadow: 0 8px 35px rgba(121, 54, 255, 0.25);
-
-      transition: 0.3s ease;
-    }
-
-    .btn-probar:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 45px rgba(121, 54, 255, 0.4);
-    }
-
-    .btn-probar i {
-      margin-left: 15px;
-      font-size: 1.5rem;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 991px) {
-
-      .skol-prueba {
-        padding: 60px 0;
-      }
-
-      .dias-wrapper {
-        justify-content: center;
-      }
-
-      .pre-title {
-        text-align: center;
-      }
-
-      .resultado-box {
-        margin: 20px auto 0;
-      }
-
-      .pasos {
-        padding-left: 0;
-        margin-top: 50px;
-      }
-
-      .numero-7 {
-        letter-spacing: -8px;
-      }
-
-      .texto-dias {
-        letter-spacing: -4px;
-      }
-    }
-
-    @media (max-width: 576px) {
-
-      .dias-wrapper {
-        gap: 10px;
-      }
-
-      .numero-7 {
-        font-size: 9rem;
-      }
-
-      .texto-dias {
-        font-size: 4.5rem;
-      }
-
-      .resultado-box {
-        padding: 15px;
-      }
-
-      .beneficios-box {
-        padding: 25px 10px;
-      }
-
-      .beneficio-icon {
-        width: 65px;
-        height: 65px;
-        font-size: 1.8rem;
-      }
-
-      .beneficio p {
-        font-size: 0.8rem;
-      }
-
-      .paso {
-        gap: 16px;
-      }
-
-      .paso-icon {
-        flex: 0 0 60px;
-        width: 60px;
-        height: 60px;
-        font-size: 1.7rem;
-      }
-
-      .paso-texto {
-        font-size: 1rem;
-      }
-    }
-
-    /* =========================
-   TESTIMONIOS SKÖL
-========================= */
-
-.testimonios-futurista {
-    position: relative;
-    overflow: hidden;
-    padding: 110px 0 130px;
-    background:
-        radial-gradient(circle at 50% 100%, rgba(90, 45, 255, .22), transparent 32%),
-        radial-gradient(circle at 100% 50%, rgba(0, 110, 255, .10), transparent 35%),
-        radial-gradient(circle at 0% 40%, rgba(128, 52, 255, .09), transparent 30%),
-        #020511;
-
-    font-family: 'Poppins', sans-serif;
-    color: #fff;
-}
-
-
-/* =========================
-   FONDO / GLOW
-========================= */
-
-.testimonios-glow {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(110px);
-    pointer-events: none;
-}
-
-.glow-1 {
-    width: 350px;
-    height: 350px;
-    background: rgba(121, 50, 255, .12);
-    top: 30%;
-    left: -180px;
-}
-
-.glow-2 {
-    width: 420px;
-    height: 420px;
-    background: rgba(31, 102, 255, .11);
-    right: -200px;
-    bottom: 10%;
-}
-
-
-/* =========================
-   HEADER
-========================= */
-
-.testimonios-header {
-    margin-bottom: 55px;
-}
-
-.section-tag {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 8px 34px;
-
-    border: 1px solid rgba(167, 120, 255, .75);
-    border-radius: 100px;
-
-    color: #b88cff;
-
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 2px;
-
-    margin-bottom: 30px;
-
-    background: rgba(111, 54, 255, .04);
-
-    box-shadow:
-        inset 0 0 20px rgba(111, 54, 255, .05),
-        0 0 25px rgba(111, 54, 255, .05);
-}
-
-.testimonios-header h2 {
-    max-width: 1100px;
-    margin: auto;
-
-    font-size: clamp(34px, 4vw, 58px);
-    line-height: 1.18;
-
-    font-weight: 700;
-    letter-spacing: -1.5px;
-}
-
-.testimonios-header h2 span {
-    background: linear-gradient(
-        90deg,
-        #487dff,
-        #7a5cff,
-        #ba67ff
-    );
-
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.testimonios-header p {
-    margin-top: 22px;
-    margin-bottom: 0;
-
-    font-size: 17px;
-    font-weight: 300;
-
-    color: rgba(255, 255, 255, .65);
-}
-
-
-/* =========================
-   CARDS
-========================= */
-
-.testimonial-card {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-
-    padding: 28px;
-
-    border-radius: 24px;
-
-    border: 1px solid rgba(104, 110, 255, .30);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(11, 16, 39, .93),
-            rgba(3, 8, 25, .96)
-        );
-
-    box-shadow:
-        0 25px 60px rgba(0, 0, 0, .35),
-        inset 0 1px 0 rgba(255, 255, 255, .04);
-
-    transition: .35s ease;
-}
-
-
-/* GLOW DE LA CARD */
-
-.testimonial-card::before {
-    content: "";
-
-    position: absolute;
-
-    inset: -1px;
-
-    border-radius: inherit;
-
-    padding: 1px;
-
-    background: linear-gradient(
-        135deg,
-        rgba(181, 96, 255, .7),
-        transparent 25%,
-        transparent 70%,
-        rgba(55, 131, 255, .8)
-    );
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-
-    pointer-events: none;
-
-    opacity: .6;
-}
-
-
-/* HOVER */
-
-.testimonial-card:hover {
-    transform: translateY(-8px);
-
-    border-color: rgba(143, 91, 255, .55);
-
-    box-shadow:
-        0 35px 80px rgba(0, 0, 0, .45),
-        0 0 35px rgba(105, 63, 255, .13);
-}
-
-
-/* =========================
-   QUOTE
-========================= */
-
-.quote-icon {
-    width: 48px;
-    height: 48px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-bottom: 22px;
-
-    border-radius: 12px;
-
-    border: 1px solid rgba(97, 96, 255, .6);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(75, 64, 255, .15),
-            rgba(131, 55, 255, .15)
-        );
-
-    color: #bc75ff;
-
-    font-size: 27px;
-
-    box-shadow:
-        0 0 22px rgba(100, 57, 255, .18);
-}
-
-
-/* =========================
-   TÍTULO CARD
-========================= */
-
-.testimonial-category {
-    color: #a26cff;
-
-    font-size: 13px;
-    font-weight: 500;
-
-    letter-spacing: 1px;
-
-    margin-bottom: 6px;
-}
-
-.testimonial-card h3 {
-    margin: 0 0 8px;
-
-    color: #fff;
-
-    font-size: 22px;
-    font-weight: 700;
-}
-
-
-/* =========================
-   ESTRELLAS
-========================= */
-
-.stars {
-    display: flex;
-    gap: 5px;
-
-    margin-bottom: 23px;
-}
-
-.stars i {
-    color: #a963ff;
-    font-size: 16px;
-
-    filter: drop-shadow(
-        0 0 5px rgba(169, 99, 255, .4)
-    );
-}
-
-
-/* =========================
-   TEXTO TESTIMONIO
-========================= */
-
-.testimonial-text {
-    color: rgba(255, 255, 255, .76);
-
-    font-size: 15px;
-    font-weight: 300;
-
-    line-height: 1.9;
-
-    margin-bottom: 28px;
-}
-
-.testimonial-text strong {
-    color: #a971ff;
-    font-weight: 600;
-}
-
-
-/* =========================
-   RESULTADOS
-========================= */
-
-.result-box {
-    margin-top: auto;
-
-    display: flex;
-    align-items: center;
-
-    gap: 18px;
-
-    padding: 18px;
-
-    border-radius: 17px;
-
-    border: 1px solid rgba(101, 97, 255, .26);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(36, 33, 84, .35),
-            rgba(5, 9, 28, .55)
-        );
-}
-
-.result-icon {
-    width: 55px;
-    height: 55px;
-
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 13px;
-
-    border: 1px solid rgba(124, 89, 255, .60);
-
-    color: #a876ff;
-
-    font-size: 28px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(91, 69, 255, .14),
-            rgba(44, 89, 255, .08)
-        );
-
-    box-shadow:
-        0 0 23px rgba(107, 65, 255, .16);
-}
-
-.result-box strong {
-    display: block;
-
-    color: #9b6cff;
-
-    font-size: 26px;
-    font-weight: 700;
-
-    line-height: 1;
-    margin-bottom: 6px;
-}
-
-.result-box span {
-    display: block;
-
-    color: rgba(255, 255, 255, .68);
-
-    font-size: 11px;
-    line-height: 1.5;
-
-    letter-spacing: .7px;
-}
-
-
-/* =========================
-   BOTTOM
-========================= */
-
-.testimonial-bottom {
-    position: relative;
-
-    padding: 23px 26px;
-
-    border-radius: 19px;
-
-    border: 1px solid rgba(99, 104, 255, .27);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(10, 16, 38, .93),
-            rgba(3, 7, 22, .96)
-        );
-}
-
-.bottom-info {
-    display: flex;
-    align-items: center;
-
-    gap: 21px;
-}
-
-.shield-icon {
-    width: 66px;
-    height: 66px;
-
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 29px;
-
-    border-radius: 17px;
-
-    color: #b27cff;
-
-    border: 1px solid rgba(123, 83, 255, .6);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(89, 64, 255, .22),
-            rgba(42, 82, 255, .12)
-        );
-
-    box-shadow:
-        0 0 28px rgba(94, 60, 255, .13);
-}
-
-.bottom-info h4 {
-    color: #9e6fff;
-
-    margin-bottom: 6px;
-
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.bottom-info p {
-    margin: 0;
-
-    color: rgba(255, 255, 255, .63);
-
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-
-/* =========================
-   CTA
-========================= */
-
-.testimonial-cta {
-    display: flex;
-    align-items: center;
-
-    gap: 17px;
-
-    width: 100%;
-
-    padding: 14px 17px;
-
-    border-radius: 15px;
-
-    border: 1px solid rgba(134, 105, 255, .58);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(32, 26, 72, .45),
-            rgba(4, 7, 21, .7)
-        );
-
-    text-decoration: none;
-
-    transition: .3s ease;
-}
-
-.testimonial-cta:hover {
-    transform: translateX(3px);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(67, 42, 145, .45),
-            rgba(4, 7, 21, .8)
-        );
-
-    box-shadow:
-        0 0 30px rgba(114, 64, 255, .12);
-}
-
-.cta-icon {
-    width: 50px;
-    height: 50px;
-
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 13px;
-
-    border: 1px solid rgba(126, 93, 255, .55);
-
-    color: #a26fff;
-
-    font-size: 22px;
-
-    background: rgba(83, 56, 255, .1);
-}
-
-.testimonial-cta strong {
-    display: block;
-
-    color: #a76cff;
-
-    font-size: 12px;
-    font-weight: 600;
-
-    margin-bottom: 5px;
-}
-
-.testimonial-cta span {
-    display: block;
-
-    color: rgba(255, 255, 255, .72);
-
-    font-size: 12px;
-}
-
-.cta-arrow {
-    color: #a76cff;
-
-    font-size: 24px;
-
-    transition: transform .3s ease;
-}
-
-.testimonial-cta:hover .cta-arrow {
-    transform: translateX(5px);
-}
-
-
-/* =========================
-   LÍNEA FUTURISTA INFERIOR
-========================= */
-
-.future-line {
-    position: absolute;
-
-    bottom: 0;
-    left: -5%;
-
-    width: 110%;
-    height: 2px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #513cff,
-        #c05cff,
-        #327cff,
-        transparent
-    );
-
-    box-shadow:
-        0 0 8px #653cff,
-        0 0 25px rgba(100, 57, 255, .65),
-        0 0 60px rgba(74, 79, 255, .4);
-}
-
-
-/* =========================
-   RESPONSIVE TABLET
-========================= */
-
-@media (max-width: 991px) {
-
-    .testimonios-futurista {
-        padding: 90px 0 110px;
-    }
-
-    .testimonios-header h2 br {
-        display: none;
-    }
-
-    .bottom-info {
-        margin-bottom: 8px;
-    }
-
-}
-
-
-/* =========================
-   RESPONSIVE CELULAR
-========================= */
-
-@media (max-width: 767px) {
-
-    .testimonios-futurista {
-        padding: 75px 0 90px;
-    }
-
-    .testimonios-header {
-        margin-bottom: 40px;
-    }
-
-    .section-tag {
-        padding: 7px 25px;
-        font-size: 11px;
-        margin-bottom: 22px;
-    }
-
-    .testimonios-header h2 {
-        font-size: 31px;
-        line-height: 1.22;
-        letter-spacing: -1px;
-    }
-
-    .testimonios-header p {
-        font-size: 14px;
-        padding: 0 15px;
-    }
-
-    .testimonial-card {
-        padding: 24px;
-    }
-
-    .testimonial-bottom {
-        padding: 20px;
-    }
-
-    .bottom-info {
-        align-items: flex-start;
-    }
-
-    .shield-icon {
-        width: 53px;
-        height: 53px;
-        font-size: 23px;
-    }
-
-    .testimonial-cta {
-        padding: 14px;
-    }
-
-}
-
-
-/* =========================
-   CELULARES CHICOS
-========================= */
-
-@media (max-width: 480px) {
-
-    .testimonios-header h2 {
-        font-size: 27px;
-    }
-
-    .testimonial-card h3 {
-        font-size: 20px;
-    }
-
-    .testimonial-text {
-        font-size: 14px;
-    }
-
-    .result-box {
-        gap: 13px;
-    }
-
-    .result-box strong {
-        font-size: 23px;
-    }
-
-    .bottom-info h4 {
-        font-size: 14px;
-    }
-
-    .testimonial-cta strong {
-        font-size: 11px;
-    }
-
-}
-
-.footer-skol {
-  position: relative;
-  background:
-    radial-gradient(
-      circle at 20% 20%,
-      rgba(111, 61, 255, 0.15),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 85% 80%,
-      rgba(73, 114, 255, 0.10),
-      transparent 35%
-    ),
-    #080b16;
-
-  color: white;
-  padding: 90px 0 30px;
-  overflow: hidden;
-  font-family: "Poppins", sans-serif;
-}
-
-
-/* brillo superior */
-.footer-skol::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 75%;
-  height: 1px;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(123, 92, 255, 0.8),
-    transparent
-  );
-
-  box-shadow: 0 0 25px rgba(123, 92, 255, 0.7);
-}
-
-
-.footer-logo {
-  display: inline-block;
-  color: white;
-  font-size: 38px;
-  font-weight: 700;
-  text-decoration: none;
-  letter-spacing: -2px;
-  margin-bottom: 22px;
-}
-
-
-.footer-description {
-  max-width: 440px;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 14px;
-  line-height: 1.8;
-  margin-bottom: 28px;
-}
-
-
-.footer-skol h5 {
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 22px;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-
-.footer-skol ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-
-.footer-skol ul li {
-  margin-bottom: 12px;
-}
-
-
-.footer-skol ul li a,
-.footer-bottom a {
-  color: rgba(255, 255, 255, 0.5);
-  text-decoration: none;
-  font-size: 13px;
-  transition: 0.3s ease;
-}
-
-
-.footer-skol ul li a:hover,
-.footer-bottom a:hover {
-  color: white;
-}
-
-
-/* REDES */
-.footer-socials {
-  display: flex;
-  gap: 12px;
-}
-
-
-.footer-socials a {
-  width: 42px;
-  height: 42px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 12px;
-
-  border: 1px solid rgba(255,255,255,0.10);
-
-  background: rgba(255,255,255,0.03);
-
-  color: white;
-  text-decoration: none;
-
-  transition: 0.3s ease;
-}
-
-
-.footer-socials a:hover {
-  transform: translateY(-3px);
-
-  background: rgba(107, 76, 255, 0.17);
-
-  border-color: rgba(124, 92, 255, 0.55);
-
-  box-shadow: 0 8px 30px rgba(94, 58, 255, 0.16);
-}
-
-
-/* CONTACTO */
-.footer-contact-text {
-  color: rgba(255,255,255,0.5);
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 20px;
-}
-
-
-.footer-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-
-  padding: 13px 20px;
-
-  border-radius: 50px;
-
-  border: 1px solid rgba(125, 92, 255, 0.5);
-
-  background: linear-gradient(
-    135deg,
-    rgba(111, 73, 255, 0.18),
-    rgba(55, 90, 255, 0.08)
-  );
-
-  color: white;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-
-  transition: 0.3s ease;
-}
-
-
-.footer-btn:hover {
-  color: white;
-  transform: translateY(-2px);
-
-  border-color: #846cff;
-
-  box-shadow:
-    0 10px 30px rgba(102, 65, 255, 0.2);
-}
-
-
-/* SEPARADOR */
-.footer-divider {
-  width: 100%;
-  height: 1px;
-
-  background: rgba(255,255,255,0.08);
-
-  margin: 65px 0 25px;
-}
-
-
-/* FOOTER INFERIOR */
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-
-  color: rgba(255,255,255,0.35);
-}
-
-
-.footer-bottom p {
-  margin: 0;
-  font-size: 11px;
-}
-
-
-.footer-bottom div {
-  display: flex;
-  gap: 25px;
-}
-
-
-.footer-bottom a {
-  font-size: 11px;
-}
-
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-
-  .footer-skol {
-    padding: 65px 10px 25px;
-  }
-
-  .footer-logo {
-    font-size: 34px;
-  }
-
-  .footer-description {
-    max-width: 100%;
-  }
-
-  .footer-divider {
-    margin-top: 45px;
-  }
-
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-}
-  
-</style>
-    
-    <title>Skol Ads</title>
-
-    <!-- Additional CSS Files -->
-    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
-
-    <link rel="stylesheet" href="assets/css/templatemo-softy-pinko.css">
-
-    </head>
-    
-    <body>
-    
-    <!-- ***** Preloader Start ***** -->
-    <div id="preloader">
-        <div class="jumper">
-            <div></div>
-            <div></div>
-            <div></div>
-        </div>
-    </div>  
-    <!-- ***** Preloader End ***** -->
-    
-    
-    <!-- ***** Header Area Start ***** -->
-    <header class="header-area header-sticky">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <nav class="main-nav">
-                        <!-- ***** Logo Start ***** -->
-                        <a href="#" class="logo">
-                            <img src="assets/images/logo.png"/>
-                        </a>
-                        <!-- ***** Logo End ***** -->
-                        <!-- ***** Menu Start ***** -->
-                        <ul class="nav">
-                            <li><a href="#welcome" class="boldtext" style="font-family: Poppins, sans-serif;"><b>Home</b></a></li>
-                            <li><a href="#features"><b>Sobre Nosotros</b></a></li>
-                            <li><a href="#work-process"><b>Procesos</b></a></li>
-                            <li><a href="#testimonials"><b>Testimonios</b></a></li>
-                            <li><a href="#contact"><b>Contacto</b></a></li>
-                        </ul>
-                        <a class='menu-trigger'>
-                            <span><b>Menu</b></span>
-                        </a>
-                        <!-- ***** Menu End ***** -->
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </header>
-    <!-- ***** Header Area End ***** -->
-
-    <!-- ***** Welcome Area Start ***** -->
-    <div class="welcome-area" id="welcome">
-
-        <!-- ***** Header Text Start ***** -->
-        <div class="header-text">
-            <div class="container">
-                <div class="row">
-                    <div class="offset-xl-3 col-xl-6 offset-lg-2 col-lg-8 col-md-12 col-sm-12">
-                        <h1>NO ESPERES A QUE TUS CLIENTES LLEGUEN SOLOS</h1>
-                        <p>CON NOSOTROS, TU NEGOCIO LLEGA A ELLOS</p>
-                        <a href="#features" class="main-button-slider"><b>Más información <i><img style="width: 35px; padding-left: 10px;" src="assets/images/icons8-flecha-derecha-larga-30.png" alt=""></i></b></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- ***** Header Text End ***** -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SKÖL Ads - Estrategias de Meta Ads para generar oportunidades de venta medibles.">
+  <title>SKÖL Ads | Meta Ads para vender más</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom nav-blur">
+    <div class="container py-2">
+      <a class="navbar-brand fw-black fs-3" href="#inicio">SKÖL.</a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-3 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#inicio">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicios">SERVICIOS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proceso">PROCESOS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resultados">RESULTADOS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonios">TESTIMONIOS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">PREGUNTAS</a></li>
+        </ul>
+        <a href="#contacto" class="btn btn-purple px-4">QUIERO UNA PROPUESTA <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
     </div>
-    <!-- ***** Welcome Area End ***** -->
+  </nav>
 
-    <!-- ***** Features Big Item Start ***** -->
-    <section class="section nuecli padding-bottom-0" id="features">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 col-md-12 col-sm-12 align-self-center">
-                    <div class="left-heading">
-                        <center>
-                            <h2 class="section-title"><b>¿CÓMO LLEGO A NUEVOS CLIENTES?</b></h2>
-                        </center>
-                    </div>
-                </div>
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero-section section-space overflow-hidden">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="eyebrow"><i class="bi bi-bullseye me-2"></i>AGENCIA ESPECIALIZADA EN META ADS</span>
+            <h1 class="display-2 fw-black mt-4 mb-4 lh-sm">
+              Las ventas cambiaron.<br>
+              <span class="text-purple">Unite a la nueva modalidad.</span>
+            </h1>
+            <p class="lead text-secondary mb-4 hero-copy">
+              Dejá de esperar a que los clientes lleguen solos. Diseñamos campañas publicitarias para llevar tu negocio a las personas correctas, generar consultas y transformar inversión en oportunidades reales de venta.
+            </p>
+
+            <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
+              <a href="#contacto" class="btn btn-purple btn-lg px-4">Quiero una propuesta <i class="bi bi-arrow-right ms-2"></i></a>
+             <!-- <a href="#proceso" class="btn btn-outline-purple btn-lg px-4">Ver cómo trabajamos <i class="bi bi-play-circle ms-2"></i></a>  --> 
             </div>
-        </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 col-md-12 col-sm-12 align-self-center mobile-top-fix">
-                    <div class="left-text">
-                        <center>
-                            <p>En <b>SKOL</b>, ayudamos a negocios y empresas a adaptarse a una <b>nueva forma de vender</b>. <br> Estudiamos tu negocio, tus productos y tus clientes para desarrollar una <b>estrategia digital</b> pensada especificamente para tu empresa.</p>
-                        <p>Combinamos Meta Ads e Inteligencia Artificial para <b>llevar tu negocio a las personas correctas.</b> <br>Medimos cada accion, optimizamos las campañas constantemente y buscamos generar mas consultas, llevando esto a <b>nuevas oportunidades de venta.</b></p>
-                        </center>
-                    </div>
-                </div>
+
+            <div class="d-flex flex-wrap gap-4 small fw-semibold text-dark-emphasis mt-4">
+              <span><i class="bi bi-check-circle-fill text-purple me-2"></i>Estrategia personalizada</span>
+              <span><i class="bi bi-check-circle-fill text-purple me-2"></i>Resultados medibles</span>
+              <span><i class="bi bi-check-circle-fill text-purple me-2"></i>Optimización constante</span>
             </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-visual position-relative mx-auto">
+              <div class="purple-orb orb-1"></div>
+              <div class="purple-orb orb-2"></div>
+
+              <div class="phone-mockup shadow-xl">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                      <small class="text-secondary">Rendimiento</small>
+                      <h6 class="mb-0 fw-bold">Últimos 30 días</h6>
+                    </div>
+                    <span class="metric-chip">+32%</span>
+                  </div>
+
+                  <div class="sales-card mb-3">
+                    <small>Ventas generadas</small>
+                    <h3 class="fw-black mt-1 mb-1">$4.782.650</h3>
+                    <span class="text-success small fw-semibold">↗ +32,4%</span>
+                  </div>
+
+                  <div class="chart-wrap mb-3" aria-label="Gráfico de rendimiento decorativo">
+                    <svg viewBox="0 0 320 120" role="img" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="areaPurple" x1="0" x2="0" y1="0" y2="1">
+                          <stop offset="0%" stop-color="#7c3aed" stop-opacity=".33"/>
+                          <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,96 C35,83 40,92 68,68 C90,50 112,78 140,54 C170,27 198,59 222,38 C245,18 263,45 320,15 L320,120 L0,120 Z" fill="url(#areaPurple)"/>
+                      <path d="M0,96 C35,83 40,92 68,68 C90,50 112,78 140,54 C170,27 198,59 222,38 C245,18 263,45 320,15" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+
+                  <div class="row g-2">
+                    <div class="col-6"><div class="mini-stat"><small>Leads</small><strong>1.254</strong></div></div>
+                    <div class="col-6"><div class="mini-stat"><small>ROAS</small><strong>4,6x</strong></div></div>
+                    <div class="col-6"><div class="mini-stat"><small>CPL</small><strong>$21,45</strong></div></div>
+                    <div class="col-6"><div class="mini-stat"><small>Ventas</small><strong>312</strong></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="floating-badge badge-instagram"><i class="bi bi-instagram"></i></div>
+              <div class="floating-badge badge-meta">∞</div>
+              <div class="floating-card card-a shadow-sm">
+                <span class="icon-circle-sm"><i class="bi bi-people-fill"></i></span>
+                <div><small>Segmentación</small><strong>Público ideal</strong></div>
+              </div>
+              <div class="floating-card card-b shadow-sm">
+                <span class="icon-circle-sm"><i class="bi bi-bar-chart-fill"></i></span>
+                <div><small>Optimización</small><strong>Más resultados</strong></div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <div class="row g-3 mt-5">
+          <div class="col-md-4"><div class="metric-box h-100"><i class="bi bi-graph-up-arrow"></i><div><strong>+312%</strong><span><b>CONSULTAS</b></span></div></div></div>
+          <div class="col-md-4"><div class="metric-box h-100"><i class="bi bi-calendar2-week"></i><div><strong>1 CAMPAÑA</strong><span><b>DE PRUEBA</b></span></div></div></div>
+          <div class="col-md-4"><div class="metric-box h-100"><i class="bi bi-bullseye"></i><div><strong>100%</strong><span><b>RESULTADOS MEDIBLES</b></span></div></div></div>
+        </div>
+      </div>
     </section>
 
-    <section class="section" id="features">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6 col-md-12 col-sm-12 align-self-center">
-                    <div class="left-heading">
-                        <center>
-                            <img src="assets/images/dusteranuncio.png" style="width: 100%; margin-top: -100px;">
-                        </center>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-md-12 col-sm-12 align-self-center mobile-top-fix">
-                    <div class="left-heading">
-                        <center>
-                            <h2 class="section-title"><b>NO ES SOLO APRETAR <h2 class="section-title" style="color: #2f11b3;"><b>"PROMOCIONAR PUBICACIÓN"</b></h2></b></h2>
-                        </center>
-                    </div>
-                    <div class="left-text">
-                        <center>
-                            <p>En <b>SKOL</b>, no impulsamos una publicacion al azar. <br> Creamos campañas publicitarias pensadas especificamente para tu negocio y para el producto que deseas vender. <br> Seleccionamos estrategicamente <b> las ubicaciones, el público y la segmentación.</b> <br> Buscando que tus anuncios lleguen a personas con mayor posibilidad de convertirse en clientes. <br> Además, tu producto no aparece únicamente en una publicación de instagram, configuramos cada campaña para que pueda mostrarse en <b>Feed, Stories, Reels, Facebook, Instagram, Marketplace y otros espacios publicitarios de Meta.</b></p>
-                        </center>
-                    </div>
-                </div>
-            </div>
+    <!-- MARCAS 
+    <section class="py-4 border-top border-bottom bg-soft">
+      <div class="container">
+        <p class="text-center small text-uppercase fw-bold text-secondary mb-4 letter-space">Marcas que ya confiaron en nosotros</p>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 align-items-center text-center brand-row">
+          <div class="col">VULKAN</div>
+          <div class="col">FITZONE</div>
+          <div class="col">NÓRDICA</div>
+          <div class="col">FEHN</div>
+          <div class="col">HABITAR</div>
+          <div class="col">PROYECTA</div>
         </div>
-        <br><br><br><br><br><br><br>
+      </div>
     </section>
-    <!-- ***** Features Big Item End ***** -->
+    -->
 
-
-    <section class="skol-prueba">
-
-  <div class="container">
-
-    <div class="row align-items-center g-5">
-
-      <!-- LADO IZQUIERDO -->
-      <div class="col-lg-6">
-
-        <p class="pre-title">
-          PROBÁ SKÖL DURANTE
-        </p>
-
-        <div class="dias-wrapper">
-
-          <div class="numero-7">
-            7
-          </div>
-
-          <h2 class="texto-dias">
-            DÍAS
-          </h2>
-
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section-space">
+      <div class="container">
+        <div class="section-heading text-center mx-auto mb-5">
+          <span class="eyebrow">NUESTROS SERVICIOS</span>
+          <h2 class="display-5 fw-black mt-3">Soluciones que impulsan <span class="text-purple">tu negocio</span></h2>
+          <p class="text-secondary fs-5">Estrategia, tecnología y análisis para transformar atención en oportunidades comerciales.</p>
         </div>
 
-
-        <!-- RESULTADOS -->
-        <div class="resultado-box">
-
-          <div class="d-flex align-items-center gap-3">
-
-            <i class="bi bi-star-fill"></i>
-
-            <p>
-              PRIMERO LOS
-              <span class="violeta">RESULTADOS.</span><br>
-
-              DESPUÉS
-              <span class="violeta">DECIDÍS.</span>
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <!-- BENEFICIOS -->
-        <div class="beneficios-box">
-
-          <div class="row g-3">
-
-            <div class="col-4 beneficio">
-
-              <div class="beneficio-icon"><img src="assets/images/icons8-checkmark-50.png" style="width: 60%;"></div>
-
-              <p>
-                <strong>SIN</strong><br>
-                PERMANENCIA
-              </p>
-
-            </div>
-
-
-            <div class="col-4 beneficio">
-
-              <div class="beneficio-icon"><img src="assets/images/icons8-dollar-bag-50.png" style="width: 60%;"></div>
-
-              <p>
-                <strong>SIN</strong><br>
-                COMPROMISO
-              </p>
-
-            </div>
-
-
-            <div class="col-4 beneficio">
-
-             <div class="beneficio-icon"><img src="assets/images/icons8-increase-50.png" style="width: 60%;"></div>
-
-              <p>
-                <b>RESULTADOS</b><br>
-                MEDIBLES
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <!-- LADO DERECHO -->
-      <div class="col-lg-6">
-
-        <div class="pasos">
-
-          <!-- PASO 1 -->
-          <div class="paso">
-
-            <div class="paso-icon">
-              <img src="assets/images/icons8-calendario-50.png" style="width: 60%;">
-            </div>
-
-            <p class="paso-texto">
-
-              Al comenzar con SKÖL, tenés
-
-              <span class="violeta">
-                7 días
-              </span>
-
-              de nuestro servicio
-
-              <span class="violeta">
-                sin costo de gestión.
-              </span>
-
-            </p>
-
-          </div>
-
-
-          <!-- PASO 2 -->
-          <div class="paso">
-
-            <div class="paso-icon">
-              <img src="assets/images/icons8-publicito.png" style="width: 60%;">
-            </div>
-
-            <p class="paso-texto">
-
-              Durante esa semana configuramos y gestionamos tus campañas,
-              analizamos su rendimiento y buscamos generar
-
-              <span class="violeta">
-                nuevas oportunidades
-              </span>
-
-              para tu negocio.
-
-            </p>
-
-          </div>
-
-
-          <!-- PASO 3 -->
-          <div class="paso">
-
-            <div class="paso-icon">
-              <img src="assets/images/icons8-tarjeta-50.png" style="width: 60%;">
-            </div>
-
-            <p class="paso-texto">
-
-              Vos solo abonás el
-
-              <span class="violeta">
-                presupuesto publicitario
-              </span>
-
-              utilizado en Meta Ads.
-
-            </p>
-
-          </div>
-
-
-          <!-- PASO 4 -->
-          <div class="paso">
-
-            <div class="paso-icon">
-              <img src="assets/images/icons8-bar-chart-50.png" style="width: 60%;">
-            </div>
-
-            <p class="paso-texto">
-
-              Al finalizar los
-
-              <span class="violeta">
-                7 días
-              </span>,
-
-              ves los resultados y
-
-              <span class="violeta">
-                decidís
-              </span>
-
-              si querés continuar trabajando con nosotros.
-
-            </p>
-
-          </div>
-
-
-          <!-- BOTÓN -->
-          <a href="#contacto" class="text-decoration-none">
-
-            <button class="btn-probar">
-
-              QUIERO PROBAR SKÖL
-
-              <i class="bi bi-arrow-right"></i>
-
-            </button>
-
-          </a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-    
-
-    <section class="testimonios-futurista" id="testimonios">
-
-    <!-- LUCES DE FONDO -->
-    <div class="testimonios-glow glow-1"></div>
-    <div class="testimonios-glow glow-2"></div>
-
-    <div class="container position-relative">
-
-        <!-- HEADER -->
-        <div class="text-center testimonios-header">
-
-            <span class="section-tag">
-                TESTIMONIOS
-            </span>
-
-            <h2>
-                NEGOCIOS QUE DEJARON DE ESPERAR
-                <br>
-                Y EMPEZARON A
-                <span>CREAR OPORTUNIDADES</span>
-            </h2>
-
-            <p>
-                Ellos confiaron en nosotros y estos son sus resultados.
-            </p>
-
-        </div>
-
-
-        <!-- CARDS -->
         <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <article class="service-card h-100">
+              <div class="icon-circle"><i class="bi bi-megaphone-fill"></i></div>
+              <h4>Meta Ads</h4>
+              <p>Campañas de Facebook e Instagram pensadas para generar demanda y ventas.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="service-card h-100">
+              <div class="icon-circle"><i class="bi bi-people-fill"></i></div>
+              <h4>Generación de leads</h4>
+              <p>Atraemos personas con intención y las convertimos en oportunidades para tu equipo.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="service-card h-100">
+              <div class="icon-circle"><i class="bi bi-crosshair"></i></div>
+              <h4>Segmentación</h4>
+              <p>Llegamos a los públicos con mayor posibilidad de convertirse en clientes.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <article class="service-card h-100">
+              <div class="icon-circle"><i class="bi bi-bar-chart-line-fill"></i></div>
+              <h4>Optimización</h4>
+              <p>Medimos, corregimos y escalamos para mejorar el retorno de tu inversión.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <!-- TESTIMONIO 1 -->
-            <div class="col-lg-4 col-md-6">
-
-                <div class="testimonial-card h-100">
-
-                    <div class="quote-icon">
-                        <img src="assets/images/icons8-comillas-48.png"/>
-                    </div>
-
-                    <span class="testimonial-category">
-                        CONCESIONARIA
-                    </span>
-
-                    <h3>FEHN MOTORHAUS</h3>
-
-                    <div class="stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                    </div>
-
-                    <p class="testimonial-text">
-                        “En menos de 30 días tuvimos
-                        <strong>3 autos vendidos</strong>
-                        gracias a las campañas. Antes casi no teníamos
-                        consultas, ahora no damos abasto.”
-                    </p>
-
-
-                    <div class="result-box">
-
-                        <div class="result-icon">
-                            <img src="assets/images/icons8-arriba-a-la-derecha-50.png"/>
-                        </div>
-
-                        <div>
-                            <strong>+312%</strong>
-                            <span>
-                                MÁS CONSULTAS<br>
-                                EN 30 DÍAS
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- TESTIMONIO 2 -->
-            <div class="col-lg-4 col-md-6">
-
-                <div class="testimonial-card h-100">
-
-                    <div class="result-icon">
-                        <img src="assets/images/icons8-comillas-48.png"/>
-                    </div><br>
-
-                    <span class="testimonial-category">
-                        ARTICULOS DEL HOGAR
-                    </span>
-
-                    <h3>MUNDO MUEBLE</h3>
-
-                    <div class="stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                    </div>
-
-                    <p class="testimonial-text">
-                        “Profesionales, claros y efectivos.
-                        Entendieron nuestro negocio y lo llevaron al
-                        <strong>siguiente nivel.</strong>
-                        Totalmente recomendados.”
-                    </p>
-
-
-                    <div class="result-box">
-
-                        <div class="result-icon">
-                            <img src="assets/images/icons8-arriba-a-la-derecha-50.png"/>
-                        </div>
-
-                        <div>
-                            <strong>+268%</strong>
-                            <span>
-                                MÁS LEADS<br>
-                                CALIFICADOS
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- TESTIMONIO 3 -->
-            <div class="col-lg-4 col-md-12">
-
-                <div class="testimonial-card h-100">
-
-                    <div class="quote-icon">
-                        <img src="assets/images/icons8-comillas-48.png"/>
-                    </div>
-
-                    <span class="testimonial-category">
-                        ARTICULOS HOME DECO
-                    </span>
-
-                    <h3>ARAK MADU</h3>
-
-                    <div class="stars">
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-fill"></i>
-                    </div>
-
-                    <p class="testimonial-text">
-                        “Pasamos de esperar consultas a tener una
-                        <strong>fuente constante</strong>
-                        de posibles compradores todos los días.
-                        Una diferencia brutal.”
-                    </p>
-
-
-                    <div class="result-box">
-
-                        <div class="result-icon">
-                            <img src="assets/images/icons8-arriba-a-la-derecha-50.png"/>
-                        </div>
-
-                        <div>
-                            <strong>+5.4X</strong>
-
-                            <span>
-                                RETORNO DE INVERSIÓN<br>
-                                EN CAMPAÑAS
-                            </span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+    <!-- PROCESO -->
+    <section id="proceso" class="section-space bg-soft">
+      <div class="container">
+        <div class="section-heading text-center mx-auto mb-5">
+          <span class="eyebrow">CÓMO TRABAJAMOS</span>
+          <h2 class="display-5 fw-black mt-3">Un proceso simple. <span class="text-purple">Resultados claros.</span></h2>
+          <p class="text-secondary fs-5">Nada de publicar por publicar. Cada campaña responde a una estrategia.</p>
         </div>
 
+        <div class="row g-4 process-row">
+          <div class="col-md-6 col-lg-3">
+            <div class="process-card h-100">
+              <span class="step-number">01</span>
+              <div class="icon-circle mb-3"><i class="bi bi-search"></i></div>
+              <h4>Diagnóstico</h4>
+              <p>Analizamos negocio, audiencia, oferta y objetivos para detectar oportunidades.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="process-card h-100">
+              <span class="step-number">02</span>
+              <div class="icon-circle mb-3"><i class="bi bi-clipboard2-data"></i></div>
+              <h4>Estrategia</h4>
+              <p>Definimos mensaje, públicos, presupuesto, creatividades y métricas clave.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="process-card h-100">
+              <span class="step-number">03</span>
+              <div class="icon-circle mb-3"><i class="bi bi-rocket-takeoff"></i></div>
+              <h4>Ejecución</h4>
+              <p>Configuramos y lanzamos campañas para comenzar a generar datos y oportunidades.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="process-card h-100">
+              <span class="step-number">04</span>
+              <div class="icon-circle mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+              <h4>Optimización</h4>
+              <p>Analizamos resultados y movemos presupuesto hacia lo que mejor convierte.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="section-space">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5">
+            <span class="eyebrow">RESULTADOS QUE HABLAN</span>
+            <h2 class="display-5 fw-black mt-3">No vendemos humo. <span class="text-purple">Medimos.</span></h2>
+            <p class="text-secondary fs-5">Seguimos las métricas que realmente importan para decidir qué mejorar y dónde escalar.</p>
+            <ul class="list-unstyled mt-4 results-list">
+              <li><i class="bi bi-check-circle-fill"></i> Reportes claros y entendibles.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Seguimiento de consultas y oportunidades.</li>
+              <li><i class="bi bi-check-circle-fill"></i> Decisiones basadas en datos, no intuición.</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="results-panel">
+              <div class="row g-3">
+                <div class="col-6"><div class="result-stat"><small>Consultas</small><strong>+312%</strong><span>promedio de aumento</span></div></div>
+                <div class="col-6"><div class="result-stat"><small>Leads</small><strong>+268%</strong><span>más oportunidades</span></div></div>
+                <div class="col-6"><div class="result-stat"><small>ROAS</small><strong>4,6x</strong><span>retorno promedio</span></div></div>
+                <div class="col-6"><div class="result-stat"><small>Prueba</small><strong>1 CAMPAÑA</strong><span>sin costo de gestión</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="section-space bg-soft overflow-hidden">
+      <div class="container">
+        <div class="section-heading text-center mx-auto mb-5">
+          <span class="eyebrow">LO QUE DICEN NUESTROS CLIENTES</span>
+          <h2 class="display-5 fw-black mt-3">Negocios que dejaron de esperar <span class="text-purple">y empezaron a crear oportunidades</span></h2>
+        </div>
+
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-indicators position-static mb-4">
+            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Grupo 1"></button>
+            <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Grupo 2"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                  <article class="testimonial-card h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <div><h5 class="mb-0">Gonzalo</h5><small>Fehn Motorhaus</small></div>
+                    </div>
+                    <p>“Pasamos de tener consultas esporádicas a recibir oportunidades todos los días. La gente de Skol cambió   por completo nuestra forma de vender.”</p>
+                    <div class="testimonial-result"><strong>+100%</strong><span>más consultas</span></div>
+                  </article>
+                </div>
+                <div class="col-md-4 d-none d-md-block">
+                  <article class="testimonial-card h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <div><h5 class="mb-0">Cristina</h5><small>Mundo Tecno</small></div>
+                    </div>
+                    <p>“Ahora sabemos exactamente qué campañas generan oportunidades. Ganamos claridad y mucha más visibilidad.”</p>
+                    <div class="testimonial-result"><strong>+268%</strong><span>más conversaciones</span></div>
+                  </article>
+                </div>
+                <div class="col-md-4 d-none d-md-block">
+                  <article class="testimonial-card h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <div><h5 class="mb-0">Rocio</h5><small>Arak Madu</small></div>
+                    </div>
+                    <p>“Hoy tenemos una fuente constante de potenciales compradores y podemos escalar con mucha más seguridad.”</p>
+                    <div class="testimonial-result"><strong>25,4x</strong><span>retorno de inversión</span></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                  <article class="testimonial-card h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <div><h5 class="mb-0">Erika.</h5><small>Junko Desing</small></div>
+                    </div>
+                    <p>“La diferencia fue empezar a medir. Dejamos de invertir a ciegas y empezamos a saber qué anuncio genera ventas.”</p>
+                    <div class="testimonial-result"><strong>-34%</strong><span>costo por conversacion</span></div>
+                  </article>
+                </div>
+                <div class="col-md-4 d-none d-md-block">
+                  <article class="testimonial-card h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <div><h5 class="mb-0">Alex</h5><small>Club Sorteos</small></div>
+                    </div>
+                    <p>“El equipo entendió rápido el producto y ajustó las campañas hasta encontrar una audiencia que realmente respondía.”</p>
+                    <div class="testimonial-result"><strong>+181%</strong><span>oportunidades</span></div>
+                  </article>
+                </div>
+                <div class="col-md-4 d-none d-md-block">
+                  <article class="testimonial-card h-100">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                      <div><h5 class="mb-0">Sofía M.</h5><small>Nórdica</small></div>
+                    </div>
+                    <p>“Profesionales, simples y concretos. Sabemos qué funciona, qué no, y qué decisión tomar con cada campaña.”</p>
+                    <div class="testimonial-result"><strong>4,1x</strong><span>ROAS promedio</span></div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev carousel-arrow" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+            <span><i class="bi bi-chevron-left"></i></span><span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next carousel-arrow" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+            <span><i class="bi bi-chevron-right"></i></span><span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRUEBA -->
+    <section class="section-space">
+      <div class="container">
+        <div class="trial-banner">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <span class="eyebrow eyebrow-white">SIN RIESGOS. RESULTADOS REALES.</span>
+              <h2 class="display-5 fw-black text-white mt-3">PROBÁ SKÖL Y OBTENÉ <span class="text-purple-light">1 CAMPAÑA</span> SIN COSTO.</h2>
+              <p class="text-white-50 fs-5 mb-4">Durante la prueba, vos solo abonás la inversión publicitaria. Nosotros gestionamos la campaña y medimos los resultados.</p>
+              <a href="#contacto" class="btn btn-light btn-lg px-4 fw-bold">Quiero probar SKÖL <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+            <div class="col-lg-5">
+              <div class="trial-visual mx-auto">
+                <div class="calendar-card">
+                  <small>SIN COSTO</small>
+                  <strong>1</strong>
+                  <span>CAMPAÑA</span>
+                </div>
+                <div class="shield-badge"><i class="bi bi-shield-check"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-space pt-0">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <span class="eyebrow">PREGUNTAS FRECUENTES</span>
+            <h2 class="display-6 fw-black mt-3">Antes de empezar, <span class="text-purple">dejemos todo claro.</span></h2>
+            <p class="text-secondary">Estas son algunas de las preguntas más comunes antes de probar nuestro servicio.</p>
+          </div>
+          <div class="col-lg-8">
+            <div class="accordion accordion-flush faq-accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1"><b>¿Qué incluye la campaña sin costo?</b></button></h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Configuración, lanzamiento, gestión y seguimiento de la campaña. Vos abonás únicamente el presupuesto utilizado.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2"><b>¿Cuánto presupuesto necesito para empezar?</b></button></h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Depende del rubro, zona, objetivo y nivel de competencia. Primero analizamos el negocio y luego recomendamos un rango de inversión.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3"><b>¿Trabajan con cualquier tipo de comercio?</b></button></h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">No. Podemos trabajar con distintos negocios, siempre que exista una oferta clara y una oportunidad comercial que pueda medirse.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4"><b>¿En cuánto tiempo puedo ver resultados?</b></button></h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Las primeras señales aparecen con los datos iniciales. Los resultados dependen del negocio, el presupuesto, la oferta y el ciclo de venta.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5"><b>¿Cómo miden el rendimiento?</b></button></h2>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Seguimos métricas como costo por contacto, cantidad y calidad de consultas, conversiones, ventas y retorno sobre la inversión publicitaria.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section-space bg-soft">
+      <div class="container">
+        <div class="contact-card">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <span class="eyebrow">¿HABLAMOS?</span>
+              <h2 class="display-5 fw-black mt-3">Tu próximo cliente puede estar viendo un anuncio tuyo <span class="text-purple">hoy.</span></h2>
+              <p class="text-secondary fs-5 mb-0">Contanos sobre tu negocio y armamos una estrategia inicial para mostrarte cómo podríamos trabajar juntos.</p>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+              <a href="https://wa.me/5491128922885" target="_blank" rel="noopener" class="btn btn-purple btn-lg px-4 me-2 mb-2">Enviar WhatsApp <i class="bi bi-whatsapp ms-2"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-section pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand fw-black fs-3 text-white" href="#inicio">SKÖL <span class="text-purple-light">ADS</span></a>
+          <p class="text-white-50 mt-3 mb-4 footer-copy">Ayudamos a negocios y empresas a generar oportunidades de venta mediante estrategias publicitarias digitales.</p>
+          <div class="d-flex gap-2 social-links">
+            <a href="https://www.instagram.com/skol.ads" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://web.facebook.com/profile.php?id=61593383643456" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://wa.me/5491128922885" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2 ms-lg-auto">
+          <h6 class="text-white">Navegación</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white">Servicios</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#servicios">Meta Ads</a></li>
+            <li><a href="#servicios">Leads</a></li>
+            <li><a href="#servicios">Segmentación</a></li>
+            <li><a href="#servicios">Optimización</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-3">
+          <h6 class="text-white">Contacto</h6>
+          <ul class="list-unstyled footer-links">
+            <li><a href="mailto:skolads01@gmail.com">skolads01@gmail.com</a></li>
+            <li><a href="#contacto">Solicitar propuesta</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top border-secondary-subtle pt-4 d-flex flex-column flex-md-row justify-content-between gap-2 small text-white-50">
+        <span>© 2026 SKÖL Ads. Todos los derechos reservados.</span>
+        <span>Privacidad · Términos y condiciones</span>
+      </div>
     </div>
+  </footer>
 
-    <!-- LÍNEA FUTURISTA INFERIOR -->
-    <div class="future-line"></div>
-
-</section>
-    
-    <!-- FOOTER -->
-<footer class="footer-skol">
-  <div class="container">
-
-    <div class="row gy-5 align-items-start">
-
-      <!-- MARCA -->
-      <div class="col-lg-5 col-md-12">
-        <a href="#" class="footer-logo">
-          SKÖL .
-        </a>
-
-        <p class="footer-description">
-          Ayudamos a negocios y empresas a generar nuevas oportunidades
-          de venta mediante estrategias publicitarias digitales.
-        </p>
-
-        <div class="footer-socials">
-            <a href="#" aria-label="Instagram">
-                <img src="assets/images/icons8-instagram-50.png" style="width: 60%;">
-            </a>
-
-            <a href="#" aria-label="Facebook">
-                <img src="assets/images/icons8-facebook-50.png" style="width: 60%;">
-            </a>
-
-            <a href="#" aria-label="WhatsApp">
-                <img src="assets/images/icons8-whatsapp-50.png" style="width: 60%;">          
-            </a>
-        </div><br>
-      </div>
-
-
-      <!-- NAVEGACIÓN -->
-      <div class="col-lg-2 col-6">
-        <h5>Explorar</h5>
-
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#nosotros">Sobre Nosotros</a></li>
-          <li><a href="#procesos">Procesos</a></li>
-          <li><a href="#testimonios">Testimonios</a></li>
-        </ul>
-      </div>
-
-
-      <!-- SERVICIOS -->
-      <div class="col-lg-2 col-6">
-        <h5>Servicios</h5>
-
-        <ul>
-          <li><a href="#">Meta Ads</a></li>
-          <li><a href="#">Contenido</a></li>
-          <li><a href="#">Segmentación</a></li>
-          <li><a href="#">Estrategia</a></li>
-        </ul>
-      </div>
-
-
-      <!-- CONTACTO -->
-      <div class="col-lg-3 col-md-12">
-        <h5>¿Hablamos?</h5>
-
-        <p class="footer-contact-text">
-          Contanos sobre tu negocio y armamos una estrategia personalizada.
-        </p>
-
-        <a href="#" class="footer-btn">
-          CONTACTANOS
-        </a>
-      </div>
-
-    </div>
-
-
-    <div class="footer-divider"></div>
-
-
-    <div class="footer-bottom">
-      <p>© 2026 SKÖL. Todos los derechos reservados.</p>
-
-      <div>
-        <a href="#">Privacidad</a>
-        <a href="#">Términos</a>
-      </div>
-    </div>
-
-  </div>
-</footer>
-    
-    <!-- jQuery -->
-    <script src="assets/js/jquery-2.1.0.min.js"></script>
-
-    <!-- Bootstrap -->
-    <script src="assets/js/popper.js"></script>
-    <script src="assets/js/bootstrap.min.js"></script>
-
-    <!-- Plugins -->
-    <script src="assets/js/scrollreveal.min.js"></script>
-    <script src="assets/js/waypoints.min.js"></script>
-    <script src="assets/js/jquery.counterup.min.js"></script>
-    <script src="assets/js/imgfix.min.js"></script> 
-    
-    <!-- Global Init -->
-    <script src="assets/js/custom.js"></script>
-
-  </body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>
